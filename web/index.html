@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProjectTrack</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/dashboard.js"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h1>ProjectTrack</h1>
+    </div>
+    <div class="mast-actions">
+      <button type="button" class="primary" id="new-project"><span aria-hidden="true">＋</span> 新建项目</button>
+      <button type="button" class="icon header-icon" id="settings-open" title="路径与环境设置" aria-label="路径与环境设置">⚙</button>
+      <button type="button" class="icon header-icon desktop-only" id="collapse" title="收起看板 · Esc" aria-label="收起看板" hidden>−</button>
+    </div>
+  </header>
+
+  <main class="shell" id="dashboard">
+    <section class="overview" aria-label="项目状态">
+      <div class="metric need"><span>待处理</span><strong id="count-NEED_ACTION">0</strong></div>
+      <div class="metric idle"><span>空闲</span><strong id="count-IDLE">0</strong></div>
+      <div class="metric running"><span>运行中</span><strong id="count-RUNNING">0</strong></div>
+      <div class="metric offline"><span>离线</span><strong id="count-OFFLINE">0</strong></div>
+    </section>
+    <div class="list-heading">
+      <h2>项目</h2>
+      <span id="bridge" class="connection"><i aria-hidden="true"></i><span>Chrome 桥接未连接</span></span>
+    </div>
+    <section id="chrome-guide" class="guide" aria-label="连接 Chrome" hidden>
+      <strong>连接 Chrome</strong>
+      <p>打开扩展页并开启开发者模式，再把扩展文件夹拖入页面。</p>
+      <div class="guide-actions">
+        <button class="secondary" type="button" id="copy-extensions">复制 chrome://extensions</button>
+        <button class="secondary" type="button" id="open-extension">打开插件目录</button>
+      </div>
+    </section>
+    <p id="probe-error" class="alert" hidden>桌面探针暂时无法读取状态，正在重试。</p>
+    <form id="project-form" class="new-project editor" hidden>
+      <label for="project-name">项目名称</label>
+      <div class="form-line">
+        <input id="project-name" name="name" required maxlength="80" placeholder="输入项目名称">
+        <button type="submit" class="primary">创建</button>
+        <button type="button" class="secondary" id="cancel-project">取消</button>
+      </div>
+    </form>
+    <section id="projects" aria-label="项目列表" aria-busy="true"></section>
+    <p id="empty" class="empty" hidden>创建一个项目，然后添加要跟踪的会话。</p>
+  </main>
+
+  <dialog class="settings" id="settings">
+    <form id="settings-form">
+      <header class="settings-heading">
+        <div><h2>路径与环境</h2><p>留空即可使用自动识别路径。</p></div>
+        <button type="button" class="icon" id="settings-close" aria-label="关闭设置">×</button>
+      </header>
+      <div id="path-settings"></div>
+      <label class="stall-label" for="stall-seconds">Codex 停滞提醒</label>
+      <div class="form-line stall-control">
+        <input id="stall-seconds" name="codex_stall_seconds" type="number" required min="5" max="3600" step="any" value="90">
+        <span>秒</span>
+      </div>
+      <p id="settings-error" class="alert" hidden></p>
+      <footer><button type="submit" class="primary">保存设置</button></footer>
+    </form>
+  </dialog>
+  <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "ProjectTrack · Chrome Bridge",
+  "version": "1.1.0",
+  "description": "Reports generation state for tabs bound in ProjectTrack.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwaaMOsZDgV8eIKkV0UJ5hfPTFY0G0Fh0GJlx/fcfrTZkGqXzDG0SGdGgnN5ijbGGJOVISDrBcBN0l4tnY03wIFltOOFn4N3ACC1XBklz1ZCGxLT4QF38buCiAzrLohRjS5pRYSif+SP7PaZv+CAwRvltd+XIUio9ZkAqOJkP0zEkEs5miMKjMFF0Psu9AB8hEeik8lQ0KTvUHT1dN08N7yDm0rZ6jCdFWVxMwhaA1aHsB0fzosZX0p5ozY+LqhvegkWJq/8NuxtCy6WVYZ6fQyTQVUZ2wmJVmfV0a/jHvMQ85bEnPKyi3Raqhp+3xyka2Pg/z0gcjkQ+WGQGy6MqyQIDAQAB",
+  "permissions": [
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src http://127.0.0.1:18765 ws://127.0.0.1:18765"
+  }
+}
